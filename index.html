@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مُنبئ الذكاء الاصطناعي – إيداع</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body { direction: rtl; }
+    .console-box {
+      font-family: monospace;
+      background-color: #1a1a1a;
+      padding: 1rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 20px #00ff88;
+      color: #00ff88;
+      height: 250px;
+      overflow-y: auto;
+    }
+    .loading-screen {
+      font-family: monospace;
+      background: #000;
+      color: #00ff88;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      flex-direction: column;
+      z-index: 50;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
+    .hidden-screen { display: none; }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+  <div id="loading" class="loading-screen">
+    <p>جارٍ التحميل... يرجى الانتظار أثناء إعداد تجربتك.</p>
+  </div>
+  <div id="mainContent" class="hidden-screen">
+    <header class="w-full bg-gray-800 p-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-green-400">MELBET — مُنبئ الذكاء الاصطناعي</h1>
+      <nav class="space-x-4">
+        <a href="#how" class="hover:text-green-400">كيف يعمل</a>
+        <a href="#games" class="hover:text-green-400">الألعاب</a>
+        <a href="#start" class="hover:text-green-400">البدء</a>
+      </nav>
+    </header>
+    <section class="min-h-screen flex flex-col items-center justify-center px-4 text-center">
+      <h2 class="text-3xl md:text-5xl font-bold mb-6">
+        اربح أموالاً حقيقية مع تنبؤات الذكاء الاصطناعي للألعاب
+      </h2>
+      <div class="mb-4 text-lg font-semibold text-yellow-300">
+        👋 مرحباً بك في الخدمة الرسمية لـ <span class="text-green-400">BotHacks</span>!
+      </div>
+      <p class="max-w-xl mb-8 text-gray-300">
+        انضم إلى آلاف المستخدمين الذين يحققون أرباحاً باستخدام ذكاءنا الاصطناعي على Aviator وMines وPenalty. دقة عالية، تنبؤات فورية وسحوبات سريعة!
+      </p>
+      <!-- ID input for connection -->
+      <input id="userId" type="text" placeholder="أدخل معرفك MELBET" class="bg-gray-700 text-white p-3 rounded-md mb-4 w-full max-w-md" />
+      <button id="connectButton" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2 px-6 rounded-xl text-lg transition">توصيل الحساب</button>
+      <!-- Success message -->
+      <div id="connectionSuccess" class="hidden text-green-400 font-bold mt-6">
+        <p>معرف الحساب: <span id="accountIdDisplay">1234567890</span> تم التوصيل بنجاح!</p>
+        <p>الحالة: نشط | تنبؤات دقيقة | خوارزميات الذكاء الاصطناعي تعمل</p>
+        <button id="getSignalButton" class="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-6 rounded-xl text-lg transition mt-4">الحصول على إشارة</button>
+      </div>
+      <!-- Error message for deposit + PROMOCODE block -->
+      <div id="errorBox" class="hidden bg-red-600 p-6 rounded-xl max-w-md mx-auto mt-6">
+        <h2 class="text-xl font-bold mb-2">⚠️ لم يتم العثور على إيداع</h2>
+        <p class="mb-4">يبدو أن رصيدك خالٍ. الرجاء إجراء إيداع لا يقل عن <strong>300 EGP</strong> لفتح الوصول إلى الإشارات والبدء في الربح!</p>
+        <a href="https://lgamilot.com/AbbVJ" target="_blank" id="depositButton" class="inline-block bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2 px-4 rounded-lg transition">
+          الإيداع الآن في MELBET
+        </a>
+        <!-- Промокод и напоминание -->
+        <div class="mt-6 bg-red-800 text-white p-4 rounded-lg font-bold text-center">
+          <div class="mb-1 text-lg">كود الخصم الخاص بك: <span class="bg-black p-1 rounded text-green-400">NLL77</span></div>
+          <div>تأكد من التسجيل <span class="underline">فقط</span> باستخدام هذا الكود للوصول الكامل!</div>
+        </div>
+      </div>
+    </section>
+    <!-- Остальное без изменений -->
+    <section class="bg-gray-800 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-green-400 mb-6">الفائزون اليوم (EGP)</h3>
+      <div class="grid md:grid-cols-2 gap-4 text-left max-w-4xl mx-auto text-sm text-green-300">
+        <p>👤 معرف المستخدم : 1218473422 – 21,750 EGP</p>
+        <p>👤 معرف المستخدم : 9912384741 – 19,200 EGP</p>
+        <p>👤 معرف المستخدم : 3099234822 – 17,840 EGP</p>
+        <p>👤 معرف المستخدم : 1187339121 – 15,000 EGP</p>
+        <p>👤 معرف المستخدم : 4412900113 – 13,285 EGP</p>
+        <p>👤 معرف المستخدم : 8283721091 – 12,844 EGP</p>
+        <p>👤 معرف المستخدم : 7751937742 – 10,070 EGP</p>
+        <p>👤 معرف المستخدم : 5554921811 – 9,833 EGP</p>
+        <p>👤 معرف المستخدم : 1983238742 – 8,500 EGP</p>
+        <p>👤 معرف المستخدم : 3377749301 – 7,921 EGP</p>
+      </div>
+    </section>
+    <section id="games" class="bg-gray-800 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-green-400 mb-6">الألعاب المدعومة</h3>
+      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">🎮 Aviator</h4>
+          <p class="text-gray-300">تنبأ بموعد سحب الأرباح قبل أن يقلع الطائرة! ذكاؤنا يلتقط الاتجاهات في الوقت الفعلي.</p>
+        </div>
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">💣 Mines</h4>
+          <p class="text-gray-300">تجنّب القنابل واحصل على أرباحك. نظامنا يحدد الطرق منخفضة المخاطر لتحقيق أقصى ربح.</p>
+        </div>
+        <div class="bg-gray-700 p-6 rounded-xl shadow-lg">
+          <h4 class="text-xl font-bold mb-2">🥅 Penalty</h4>
+          <p class="text-gray-300">اعرف أين تسدد أو تقفز. تغلب على الحارس بتنبؤات مبنية على البيانات.</p>
+        </div>
+      </div>
+    </section>
+    <section id="how" class="bg-gray-900 py-12 px-6 text-center">
+      <h3 class="text-2xl font-bold text-green-400 mb-6">كيف يعمل</h3>
+      <div class="max-w-3xl mx-auto space-y-4 text-gray-300">
+        <p>📡 يقوم نظامنا بتحليل البيانات الحية وسجل الألعاب على مدار الساعة.</p>
+        <p>💡 يحدد أنماطاً تساعد على تحقيق مكاسب متكررة.</p>
+        <p>📲 تتلقى إشارات موثوقة في الوقت الحقيقي مباشرة إلى جهازك.</p>
+      </div>
+    </section>
+    <section class="bg-black py-12 px-6 text-center">
+      <h3 class="text-xl font-bold text-green-400 mb-4">[ وحدة التحكم – سجل المراقبة ]</h3>
+      <div class="console-box max-w-3xl mx-auto text-left" id="console">
+        <p>[INFO] خدمة التنبؤ نشطة ✅</p>
+      </div>
+    </section>
+    <footer class="text-center text-gray-500 text-sm py-6">
+      © 2025 مُنبئ الذكاء الاصطناعي. غير تابع لـ MELBET. استخدم بمسؤولية.
+    </footer>
+  </div>
+  <script>
+    setTimeout(() => {
+      document.getElementById("loading").classList.add("hidden-screen");
+      document.getElementById("mainContent").classList.remove("hidden-screen");
+    }, 1500);
+    document.getElementById("connectButton").addEventListener("click", () => {
+      const userId = document.getElementById("userId").value;
+      if (userId) {
+        document.getElementById("accountIdDisplay").innerText = userId;
+        document.getElementById("connectionSuccess").classList.remove("hidden");
+        document.getElementById("errorBox").classList.add("hidden");
+      }
+    });
+    document.getElementById("getSignalButton").addEventListener("click", () => {
+      document.getElementById("errorBox").classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>
